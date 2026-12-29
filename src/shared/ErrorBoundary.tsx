@@ -1,3 +1,5 @@
+'use client'
+
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 type Props = { children: ReactNode; fallback: (retry: () => void) => ReactNode }

@@ -1,16 +1,16 @@
-// npm run new-site dental  ->  sites/dental, copied from the pizzeria and ready to edit.
+// npm run new-site dental  ->  src/app/dental, copied from the pizzeria and ready to edit.
 import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const [slug, from = 'pizzeria'] = process.argv.slice(2)
-if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
+if (!slug || !/^[a-z0-9-]+$/.test(slug) || !existsSync(`src/app/${from}/site.ts`)) {
   console.error('Usage: npm run new-site <name-in-lowercase> [pizzeria|dealership]')
   process.exit(1)
 }
-if (existsSync(`sites/${slug}`)) {
-  console.error(`sites/${slug} already exists.`)
+if (existsSync(`src/app/${slug}`)) {
+  console.error(`src/app/${slug} already exists.`)
   process.exit(1)
 }
-cpSync(`sites/${from}`, `sites/${slug}`, { recursive: true })
-const file = `sites/${slug}/site.ts`
+cpSync(`src/app/${from}`, `src/app/${slug}`, { recursive: true })
+const file = `src/app/${slug}/site.ts`
 writeFileSync(file, readFileSync(file, 'utf8').replace(`slug: '${from}'`, `slug: '${slug}'`))
-console.log(`Created sites/${slug}. Edit ${file}, then open http://localhost:5173/${slug}/`)
+console.log(`Created src/app/${slug}. Edit ${file}, then open http://localhost:3000/${slug}`)

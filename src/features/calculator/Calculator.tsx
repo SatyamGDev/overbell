@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState } from 'react'
 import { lostRevenue, type LostRevenueInput } from './lostRevenue'
 import type { RangeField, SiteConfig } from '../microsite/types'

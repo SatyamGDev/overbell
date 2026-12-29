@@ -1,4 +1,4 @@
-import type { SiteConfig } from '../../src/features/microsite/types'
+import type { SiteConfig } from '../../features/microsite/types'
 
 export const site: SiteConfig = {
   slug: 'dealership',
@@ -8,7 +8,7 @@ export const site: SiteConfig = {
     description: 'A phone system for car dealerships. Callers say what they need and reach sales, service or parts first time.',
   },
   theme: {
-    fonts: { display: "'Overpass Variable', 'Highway Gothic', sans-serif", body: "'Overpass Variable', system-ui, sans-serif" },
+    fonts: { display: "var(--font-overpass), 'Highway Gothic', sans-serif", body: "var(--font-overpass), system-ui, sans-serif" },
     display: { weight: 800, tracking: '-0.025em', leading: 1.02 },
     action: { bg: '#FFB81C', fg: '#17232B' },
     focus: '#FFB81C',

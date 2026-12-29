@@ -24,7 +24,7 @@ export function SimulatePanel({ network, onChange, onReload, onShowShortcuts }: 
         <kbd className="key">?</kbd> Keyboard shortcuts
       </button>
       <p className="text-muted">
-        Concept project with made-up data. <a href="../index.html" className="underline underline-offset-2 hover:text-ink">See the whole project</a>
+        Concept project with made-up data. <a href="/" className="underline underline-offset-2 hover:text-ink">See the whole project</a>
       </p>
     </div>
   )

@@ -14,9 +14,12 @@ function subscribe(onChange: () => void) {
 
 export type Navigate = (to: Partial<ConsoleLocation>, options?: { replace?: boolean }) => void
 
-/** Keeps filters and the open call in the URL, so links can be shared and Back works. */
-export function useConsoleLocation(): [ConsoleLocation, Navigate] {
-  const search = useSyncExternalStore(subscribe, () => window.location.search, () => '')
+/**
+ * Keeps filters and the open call in the URL, so links can be shared and Back works.
+ * Reads the URL directly, because Next updates useSearchParams a moment later, which would drop letters typed in the search box.
+ */
+export function useConsoleLocation(initialSearch: string): [ConsoleLocation, Navigate] {
+  const search = useSyncExternalStore(subscribe, () => window.location.search, () => initialSearch)
   const location = useMemo(() => parseLocation(search), [search])
 
   const navigate = useCallback<Navigate>((to, { replace = false } = {}) => {

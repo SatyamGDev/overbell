@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { site as pizzeria } from '../../../sites/pizzeria/site'
+import { site as pizzeria } from '../../app/pizzeria/site'
 import { clock, countOutcomes, simulateRush } from './rush'
 
 describe('simulateRush', () => {

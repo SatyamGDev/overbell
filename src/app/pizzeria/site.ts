@@ -1,4 +1,4 @@
-import type { SiteConfig } from '../../src/features/microsite/types'
+import type { SiteConfig } from '../../features/microsite/types'
 
 export const site: SiteConfig = {
   slug: 'pizzeria',
@@ -8,7 +8,7 @@ export const site: SiteConfig = {
     description: 'A phone system for busy pizza shops. Callers are answered, held briefly, or texted a link to order.',
   },
   theme: {
-    fonts: { display: "'Shrikhand', 'Cooper Black', serif", body: "'Instrument Sans Variable', system-ui, sans-serif" },
+    fonts: { display: "var(--font-shrikhand), 'Cooper Black', serif", body: "var(--font-instrument-sans), system-ui, sans-serif" },
     display: { weight: 400, tracking: '-0.01em', leading: 1.02 },
     action: { bg: '#FFC629', fg: '#33100B' },
     focus: '#33100B',

@@ -1,5 +1,7 @@
+'use client'
+
 import { useMemo, useRef, useState } from 'react'
-import { ErrorBoundary } from '../../app/ErrorBoundary'
+import { ErrorBoundary } from '../../shared/ErrorBoundary'
 import { BranchOverview } from './components/BranchOverview'
 import { CallDetail } from './components/CallDetail'
 import { CallList, CallListSkeleton, rowId } from './components/CallList'
@@ -34,12 +36,18 @@ function describeChange(change: CallChange): string {
   }
 }
 
-export function ConsoleApp() {
-  const [service] = useState(() => createMockCallsService())
+type Props = {
+  initialCalls: Call[]
+  /** The query string the server rendered with. */
+  initialSearch: string
+}
+
+export function ConsoleApp({ initialCalls, initialSearch }: Props) {
+  const [service] = useState(() => createMockCallsService({ calls: initialCalls }))
   const [network, setNetwork] = useState<Network>('normal')
   const [shortcutsOn, setShortcutsOn] = useState(true)
-  const [location, navigate] = useConsoleLocation()
-  const { state, load, change, showArrivals } = useCalls(service)
+  const [location, navigate] = useConsoleLocation(initialSearch)
+  const { state, load, change, showArrivals } = useCalls(service, initialCalls)
   const { toast, show, dismiss } = useToast()
   const search = useRef<HTMLInputElement>(null)
   const shortcutsDialog = useRef<HTMLDialogElement>(null)

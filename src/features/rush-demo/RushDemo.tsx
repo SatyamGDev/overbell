@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { clock, countOutcomes, simulateRush, type RushMode, type RushOutcome } from './rush'
 import type { DemoConfig } from '../microsite/types'

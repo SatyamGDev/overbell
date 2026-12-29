@@ -1,13 +1,11 @@
+'use client'
+
 import { useState } from 'react'
+import { Road, WIDE } from './Road'
 import { routeCall, type DeskId } from './routing'
 import type { DemoConfig } from '../microsite/types'
 
-/** The same three exits drawn twice: sideways for wide screens, downwards for phones. */
-export const WIDE: Record<DeskId, string> = {
-  sales: 'M0 180H150C290 180 270 60 410 60H640',
-  service: 'M0 180H640',
-  parts: 'M0 180H150C290 180 270 300 410 300H640',
-}
+/** The same exits as WIDE, drawn downwards for phones. */
 const TALL: Record<DeskId, string> = {
   sales: 'M180 0V40C180 120 60 90 60 170V200',
   service: 'M180 0V200',
@@ -74,19 +72,6 @@ export function RouteDemo({ callers, desks }: Extract<DemoConfig, { kind: 'route
         </ol>
       </div>
     </section>
-  )
-}
-
-type RoadProps = { paths: Record<DeskId, string>; live: DeskId; runKey: string; viewBox: string; width: number; className: string }
-
-export function Road({ paths, live, runKey, viewBox, width, className }: RoadProps) {
-  const all = Object.values(paths)
-  return (
-    <svg viewBox={viewBox} className={className} aria-hidden="true">
-      {all.map((d) => <path key={d} d={d} className="lane" strokeWidth={width} />)}
-      {all.map((d) => <path key={d} d={d} className="lane-dash" strokeWidth={2.5} />)}
-      <path key={runKey} d={paths[live]} pathLength={1} className="lane-live" strokeWidth={9} />
-    </svg>
   )
 }
 

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react'
-import type { CallChange } from '../model/types'
+import type { Call, CallChange } from '../model/types'
 import type { CallsService } from '../services/callsService'
 import { callsReducer } from '../state/callsReducer'
 
-/** Loads calls, listens for new ones, and sends changes. Changes show at once and drop out if the server says no. */
-export function useCalls(service: CallsService) {
-  const [state, dispatch] = useReducer(callsReducer, { status: 'loading' })
+/** Starts with the calls the server rendered, listens for new ones, and sends changes. Changes show at once and drop out if the server says no. */
+export function useCalls(service: CallsService, initialCalls: Call[]) {
+  const [state, dispatch] = useReducer(callsReducer, { status: 'ready', confirmed: initialCalls, pending: [], arrived: [] })
   const latestLoad = useRef(0)
   const nextChange = useRef(0)
   // One line per call, so two quick edits to the same call can't reach the server out of order.
@@ -24,7 +24,6 @@ export function useCalls(service: CallsService) {
     }
   }, [service])
 
-  useEffect(() => { void load() }, [load])
   useEffect(() => service.subscribe((call) => dispatch({ type: 'call-arrived', call })), [service])
 
   /** Resolves to whether the server accepted the change. */

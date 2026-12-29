@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { site as dealership } from '../../../sites/dealership/site'
+import { site as dealership } from '../../app/dealership/site'
 import { routeCall, type DeskInfo } from './routing'
 
 describe('routeCall', () => {

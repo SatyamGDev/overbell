@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { BellScene } from './scene'
 
@@ -72,8 +74,7 @@ export function Bell({ className = '' }: { className?: string }) {
         type="button" aria-label="Ring the bell" onClick={ring} onPointerMove={follow} onPointerLeave={() => scene.current?.point(0, 0)}
         className="relative block aspect-[4/3] w-full touch-manipulation rounded-3xl"
       >
-        {/* Lives in /public, because prerendered HTML can't know a hashed file name. */}
-        <img src="./bell.webp" alt="" width={1152} height={864} className={`absolute inset-0 size-full ${isLive ? 'invisible' : ''}`} />
+        <img src="/bell.webp" alt="" width={1152} height={864} className={`absolute inset-0 size-full ${isLive ? 'invisible' : ''}`} />
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 size-full ${isLive ? '' : 'invisible'}`} />
       </button>
       <p role="status" className="mx-auto min-h-[3.2em] max-w-xs text-balance sm:min-h-[1.6em] sm:max-w-none">

@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useContext, useId, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react'
 import { mockBookingService, type BookingService } from './bookingService'
 import { validateBooking, type BookingErrors, type BookingField } from './validateBooking'

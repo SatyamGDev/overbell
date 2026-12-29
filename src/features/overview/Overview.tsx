@@ -1,10 +1,10 @@
-import { ConceptNote } from '../../app/ConceptNote'
+import { ConceptNote } from '../../shared/ConceptNote'
 import { Bell } from '../bell/Bell'
-import { Road, WIDE } from '../route-demo/RouteDemo'
+import { Road, WIDE } from '../route-demo/Road'
 
 const PANELS = [
-  { slug: 'pizzeria', title: 'Pizzerias', text: 'Replay a Friday rush and see who gets through.', bg: '#CE1F17', font: "'Shrikhand', serif", weight: 400 },
-  { slug: 'dealership', title: 'Dealerships', text: 'Send a caller down the road to the right desk.', bg: '#1E2C35', font: "'Overpass Variable', sans-serif", weight: 800 },
+  { slug: 'pizzeria', title: 'Pizzerias', text: 'Replay a Friday rush and see who gets through.', bg: '#CE1F17', font: 'var(--font-shrikhand), serif', weight: 400 },
+  { slug: 'dealership', title: 'Dealerships', text: 'Send a caller down the road to the right desk.', bg: '#1E2C35', font: 'var(--font-overpass), sans-serif', weight: 800 },
 ] as const
 
 export function Overview() {
@@ -21,7 +21,7 @@ export function Overview() {
       </div>
       <div className="grid flex-1 md:grid-cols-2">
         {PANELS.map((p) => (
-          <a key={p.slug} href={`./${p.slug}/index.html`} className="flex min-h-96 flex-col justify-between gap-10 overflow-hidden text-white focus-visible:-outline-offset-8" style={{ background: p.bg }}>
+          <a key={p.slug} href={`/${p.slug}`} className="flex min-h-96 flex-col justify-between gap-10 overflow-hidden text-white focus-visible:-outline-offset-8" style={{ background: p.bg }}>
             {p.slug === 'pizzeria' ? <Tickets /> : <Road paths={WIDE} live="service" runKey="static" viewBox="0 0 640 360" width={52} className="max-h-72 w-full" />}
             <span className="block px-8 pb-10 sm:px-12">
               <span className="block text-[clamp(2.75rem,6vw,5rem)] leading-none" style={{ fontFamily: p.font, fontWeight: p.weight }}>{p.title}</span>
@@ -30,7 +30,7 @@ export function Overview() {
           </a>
         ))}
       </div>
-      <a href="./console/index.html" className="block bg-[#F1F1F3] focus-visible:-outline-offset-8">
+      <a href="/console" className="block bg-[#F1F1F3] focus-visible:-outline-offset-8">
         <span className="wrap grid items-center gap-x-16 gap-y-10 py-14 md:grid-cols-2 md:py-20">
           <span className="block">
             <span className="display block text-[clamp(2.75rem,6vw,5rem)]">Console</span>
