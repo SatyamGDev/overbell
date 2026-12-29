@@ -1,0 +1,124 @@
+@import 'tailwindcss' source('../..');
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --color-action: var(--action-bg);
+  --color-on-action: var(--action-fg);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.55; background: var(--closing-bg); }
+  h1, h2, .display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+    text-wrap: balance;
+  }
+  p, dd, li { text-wrap: pretty; }
+  button, summary, label, input[type='range'] { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+
+  /* A tone is a background and text pair from the site's theme. */
+  .tone-hero { background: var(--hero-bg); color: var(--hero-fg); }
+  .tone-calculator { background: var(--calculator-bg); color: var(--calculator-fg); }
+  .tone-features { background: var(--features-bg); color: var(--features-fg); }
+  .tone-locations { background: var(--locations-bg); color: var(--locations-fg); }
+  .tone-questions { background: var(--questions-bg); color: var(--questions-fg); }
+  .tone-closing { background: var(--closing-bg); color: var(--closing-fg); }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3.25rem; padding: 0.6rem 1.6rem;
+    background: var(--action-bg); color: var(--action-fg);
+    border-radius: var(--button-radius);
+    font-weight: 700; line-height: 1.2; text-align: center;
+    transition: transform 120ms ease-out;
+  }
+  .button:active { transform: scale(0.97); }
+  .button-small { min-height: 2.75rem; padding: 0.4rem 1.1rem; font-size: 1rem; }
+  .button:focus-visible { border-radius: var(--button-radius); }
+
+  /* Segmented choice, used by both demos. */
+  .choice { position: relative; display: inline-flex; }
+  .choice input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .choice span {
+    display: flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem;
+    border: 2px solid currentColor; border-radius: var(--button-radius); font-weight: 600; line-height: 1.25;
+  }
+  .choice input:checked + span { background: var(--hero-fg); border-color: var(--hero-fg); color: var(--hero-bg); }
+  .choice input:focus-visible + span { outline: 3px solid var(--action-bg); outline-offset: 3px; }
+
+  .range { appearance: none; width: 100%; height: 2.75rem; background: transparent; }
+  .range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: currentColor; }
+  .range::-moz-range-track { height: 6px; border-radius: 3px; background: currentColor; }
+  .range::-webkit-slider-thumb {
+    appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%;
+    background: var(--calculator-bg); border: 6px solid var(--calculator-fg);
+  }
+  .range::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--calculator-bg); border: 6px solid var(--calculator-fg);
+  }
+
+  /* Pizzeria: kitchen tickets hanging from a steel rail. */
+  .rail { height: 14px; background: linear-gradient(#F4F6F7, #AEB8BC 55%, #D9DFE1); position: relative; z-index: 1; }
+  .ticket {
+    min-height: 7.25rem; margin-top: -5px; padding: 1.05rem 0.7rem 1.1rem;
+    display: flex; flex-direction: column; line-height: 1.2; font-size: 0.95rem;
+    --zig: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+    -webkit-mask: var(--zig); mask: var(--zig);
+  }
+  .ticket[data-outcome='waiting'] { background: rgb(255 255 255 / 0.1); }
+  .ticket[data-outcome='answered'], .ticket[data-outcome='held'] { background: #fff; color: #33100B; }
+  .ticket[data-outcome='texted'] { background: #FFC629; color: #33100B; }
+  .ticket[data-outcome='missed'] { background: #7E0F0A; color: #fff; }
+  /* Tickets swing down from the rail and settle, like paper caught by its top edge. */
+  .ticket-drop { animation: swing 620ms ease-out; transform-origin: top; }
+  @keyframes swing {
+    0% { transform: perspective(500px) rotateX(-88deg); }
+    45% { transform: perspective(500px) rotateX(24deg); }
+    72% { transform: perspective(500px) rotateX(-11deg); }
+    100% { transform: perspective(500px) rotateX(0); }
+  }
+
+  /* Dealership: a road that splits into three signed exits. */
+  .lane { fill: none; stroke: #3A4E5B; }
+  .lane-dash { fill: none; stroke: #F6F9FA; stroke-opacity: 0.45; stroke-dasharray: 14 16; }
+  .lane-live { fill: none; stroke: #FFB81C; stroke-linecap: round; stroke-dasharray: 1; animation: drive 900ms cubic-bezier(0.45, 0, 0.3, 1); }
+  @keyframes drive { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .sign {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+    border-radius: 14px; background: #1250A8; color: #fff;
+    box-shadow: inset 0 0 0 4px #1250A8, inset 0 0 0 7px #fff;
+  }
+  .sign[data-live='true'] { background: #FFB81C; color: #17232B; box-shadow: inset 0 0 0 4px #FFB81C, inset 0 0 0 7px #17232B; }
+
+  /* The sign flips over as the call reaches it, and changes color while it's edge-on. */
+  .sign { transition: background-color 0s 700ms, color 0s 700ms, box-shadow 0s 700ms; }
+  .sign[data-live='true'] { animation: flip 480ms 460ms ease-in-out; }
+  @keyframes flip {
+    0% { transform: perspective(700px) rotateX(0); }
+    50% { transform: perspective(700px) rotateX(90deg); }
+    50.01% { transform: perspective(700px) rotateX(-90deg); }
+    100% { transform: perspective(700px) rotateX(0); }
+  }
+
+  details summary { list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .plus-v { transform: scaleY(0); }
+  .plus-v { transform-origin: center; transition: transform 160ms ease-out; }
+
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+}
